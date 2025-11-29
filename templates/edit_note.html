@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="card" style="max-width: 800px; margin: 0 auto;">
+        <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">编辑备忘录</h2>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label for="title" class="form-label">标题 *</label>
+                <input type="text" id="title" name="title" class="form-control" required value="{{ note.title }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="content" class="form-label">详情 *</label>
+                <textarea id="content" name="content" class="form-control" required>{{ note.content }}</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="priority" class="form-label">优先级 *</label>
+                <select id="priority" name="priority" class="form-control" required>
+                    <option value="P0" {% if note.priority == 'P0' %}selected{% endif %}>P0 - 紧急重要</option>
+                    <option value="P1" {% if note.priority == 'P1' %}selected{% endif %}>P1 - 一般重要</option>
+                    <option value="P2" {% if note.priority == 'P2' %}selected{% endif %}>P2 - 不太紧急</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="due_time" class="form-label">预计完成时间 (可选)</label>
+                <input type="datetime-local" id="due_time" name="due_time" class="form-control" value="{{ due_time_formatted }}">
+            </div>
+            
+            <div class="form-group">
+                <div class="form-check">
+                    <input type="checkbox" id="is_completed" name="is_completed" class="form-check-input" {% if note.is_completed %}checked{% endif %}>
+                    <label for="is_completed" class="form-check-label">标记为已完成</label>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">
+                    保存修改
+                </button>
+                <a href="{{ url_for('view_note', note_id=note.id) }}" class="btn btn-secondary">
+                    取消
+                </a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

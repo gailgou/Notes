@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <!-- 添加按钮 -->
+    <div style="margin-bottom: 2rem; text-align: center;">
+        <a href="{{ url_for('add_note') }}" class="btn btn-primary">
+            <i>+</i> 添加新备忘录
+        </a>
+    </div>
+    
+    <!-- 未完成备忘录 -->
+    <div class="incomplete-notes">
+        <h2 class="section-title">📝 待办事项</h2>
+        
+        {% if incomplete_notes %}
+            {% for note in incomplete_notes %}
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>
+                                <a href="{{ url_for('view_note', note_id=note.id) }}" class="card-title">
+                                    {{ note.title }}
+                                </a>
+                            </h3>
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem;">
+                                <span class="priority-tag priority-{{ note.priority.lower() }}">
+                                    {{ note.priority }}
+                                </span>
+                                
+                                {% if note.due_time %}
+                                    <span class="time-info">
+                                        🕒 截止: {{ note.due_time.strftime('%Y-%m-%d %H:%M') }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p style="margin-bottom: 1rem; color: #666;">
+                        {{ note.content[:150] }}{% if note.content|length > 150 %}...{% endif %}
+                    </p>
+                    
+                    <div class="card-footer">
+                        <span class="time-info">
+                            创建于: {{ note.created_at.strftime('%Y-%m-%d %H:%M') }}
+                        </span>
+                        
+                        <div class="actions">
+                            <a href="{{ url_for('toggle_completed', note_id=note.id) }}" class="btn btn-success btn-small">
+                                标记完成
+                            </a>
+                            <a href="{{ url_for('edit_note', note_id=note.id) }}" class="btn btn-secondary btn-small">
+                                编辑
+                            </a>
+                            <a href="{{ url_for('delete_note', note_id=note.id) }}" class="btn btn-danger btn-small" onclick="return confirm('确定要删除这条备忘录吗？')">
+                                删除
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <h3>暂无待办事项</h3>
+                <p>添加一个新的备忘录开始记录吧！</p>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- 已完成备忘录 -->
+    {% if completed_notes %}
+        <div class="completed-notes">
+            <h2 class="section-title">✅ 已完成事项</h2>
+            
+            {% for note in completed_notes %}
+                <div class="card" style="opacity: 0.8;">
+                    <div class="card-header">
+                        <div>
+                            <h3>
+                                <a href="{{ url_for('view_note', note_id=note.id) }}" class="card-title" style="text-decoration: line-through;">
+                                    {{ note.title }}
+                                </a>
+                            </h3>
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem;">
+                                <span class="priority-tag priority-{{ note.priority.lower() }}">
+                                    {{ note.priority }}
+                                </span>
+                                
+                                <span class="status-badge status-completed">
+                                    已完成
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p style="margin-bottom: 1rem; color: #666; text-decoration: line-through;">
+                        {{ note.content[:150] }}{% if note.content|length > 150 %}...{% endif %}
+                    </p>
+                    
+                    <div class="card-footer">
+                        <span class="time-info">
+                            创建于: {{ note.created_at.strftime('%Y-%m-%d %H:%M') }}
+                        </span>
+                        
+                        <div class="actions">
+                            <a href="{{ url_for('toggle_completed', note_id=note.id) }}" class="btn btn-secondary btn-small">
+                                标记未完成
+                            </a>
+                            <a href="{{ url_for('edit_note', note_id=note.id) }}" class="btn btn-secondary btn-small">
+                                编辑
+                            </a>
+                            <a href="{{ url_for('delete_note', note_id=note.id) }}" class="btn btn-danger btn-small" onclick="return confirm('确定要删除这条备忘录吗？')">
+                                删除
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}
