@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="memo-list">
+        <!-- 未完成备忘录 -->
+        <div class="memo-group">
+            <h2>⏳ 未完成备忘录</h2>
+            {% if unfinished_memos %}
+                {% for memo in unfinished_memos %}
+                    <div class="memo-item">
+                        <div class="memo-header">
+                            <a href="{{ url_for('view_memo', memo_id=memo.id) }}" class="memo-title">
+                                {{ memo.title }}
+                            </a>
+                            <span class="priority priority-p{{ memo.priority.lower().replace('p', '') }}">
+                                {{ memo.priority }}
+                            </span>
+                        </div>
+                        <div class="memo-meta">
+                            预计完成时间: {{ memo.due_date }}
+                        </div>
+                        <div class="memo-meta">
+                            创建时间: {{ memo.created_time }}
+                        </div>
+                        <div style="margin-top: 10px; display: flex; gap: 8px;">
+                            <a href="{{ url_for('toggle_completed', memo_id=memo.id) }}" class="btn btn-secondary">
+                                ✅ 标记完成
+                            </a>
+                            <a href="{{ url_for('edit_memo', memo_id=memo.id) }}" class="btn">
+                                ✏️ 编辑
+                            </a>
+                            <a href="{{ url_for('delete_memo', memo_id=memo.id) }}" class="btn btn-danger" onclick="return confirm('确定要删除这个备忘录吗？')">
+                                🗑️ 删除
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p style="color: #7f8c8d; font-style: italic;">暂无未完成备忘录</p>
+            {% endif %}
+        </div>
+        
+        <!-- 已完成备忘录 -->
+        <div class="memo-group">
+            <h2>✅ 已完成备忘录</h2>
+            {% if finished_memos %}
+                {% for memo in finished_memos %}
+                    <div class="memo-item">
+                        <div class="memo-header">
+                            <a href="{{ url_for('view_memo', memo_id=memo.id) }}" class="memo-title completed">
+                                {{ memo.title }}
+                            </a>
+                            <span class="priority priority-p{{ memo.priority.lower().replace('p', '') }}">
+                                {{ memo.priority }}
+                            </span>
+                        </div>
+                        <div class="memo-meta">
+                            预计完成时间: {{ memo.due_date }}
+                        </div>
+                        <div class="memo-meta">
+                            创建时间: {{ memo.created_time }}
+                        </div>
+                        <div style="margin-top: 10px; display: flex; gap: 8px;">
+                            <a href="{{ url_for('toggle_completed', memo_id=memo.id) }}" class="btn btn-secondary">
+                                ⏳ 标记未完成
+                            </a>
+                            <a href="{{ url_for('edit_memo', memo_id=memo.id) }}" class="btn">
+                                ✏️ 编辑
+                            </a>
+                            <a href="{{ url_for('delete_memo', memo_id=memo.id) }}" class="btn btn-danger" onclick="return confirm('确定要删除这个备忘录吗？')">
+                                🗑️ 删除
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p style="color: #7f8c8d; font-style: italic;">暂无已完成备忘录</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="form-container">
+        <h2>编辑备忘录</h2>
+        <form method="POST">
+            <div class="form-group">
+                <label for="title">标题 *</label>
+                <input type="text" id="title" name="title" value="{{ memo.title }}" required>
+            </div>
+            <div class="form-group">
+                <label for="details">详情</label>
+                <textarea id="details" name="details">{{ memo.details }}</textarea>
+            </div>
+            <div class="form-group">
+                <label for="due_date">预计完成时间 *</label>
+                <!-- 将 datetime 转换为 datetime-local 格式 (YYYY-MM-DDTHH:MM) -->
+                <input type="datetime-local" id="due_date" name="due_date" 
+                       value="{{ memo.due_date.replace(' ', 'T').split('.')[0] }}" required>
+            </div>
+            <div class="form-group">
+                <label for="priority">优先级</label>
+                <select id="priority" name="priority">
+                    <option value="P0" {% if memo.priority == 'P0' %}selected{% endif %}>P0 (最高)</option>
+                    <option value="P1" {% if memo.priority == 'P1' %}selected{% endif %}>P1 (中等)</option>
+                    <option value="P2" {% if memo.priority == 'P2' %}selected{% endif %}>P2 (最低)</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn">保存修改</button>
+                <a href="{{ url_for('view_memo', memo_id=memo.id) }}" class="btn btn-secondary">取消</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}
