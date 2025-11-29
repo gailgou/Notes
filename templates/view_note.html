@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="card" style="max-width: 800px; margin: 0 auto;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+            <div>
+                <h2 style="margin-bottom: 1rem; color: #2c3e50;">{{ note.title }}</h2>
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <span class="priority-tag priority-{{ note.priority.lower() }}">
+                        {{ note.priority }}
+                    </span>
+                    
+                    <span class="status-badge {{ 'status-completed' if note.is_completed else 'status-pending' }}">
+                        {{ '已完成' if note.is_completed else '未完成' }}
+                    </span>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <a href="{{ url_for('edit_note', note_id=note.id) }}" class="btn btn-secondary btn-small">
+                    编辑
+                </a>
+                <a href="{{ url_for('delete_note', note_id=note.id) }}" class="btn btn-danger btn-small" onclick="return confirm('确定要删除这条备忘录吗？')">
+                    删除
+                </a>
+            </div>
+        </div>
+        
+        <div style="margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 0.5rem; color: #555;">详情</h3>
+            <div style="white-space: pre-wrap; line-height: 1.8; color: #333; background-color: #f8f9fa; padding: 1.5rem; border-radius: 5px;">
+                {{ note.content }}
+            </div>
+        </div>
+        
+        <div style="background-color: #f8f9fa; padding: 1.5rem; border-radius: 5px;">
+            <h3 style="margin-bottom: 1rem; color: #555;">备忘录信息</h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.95rem;">
+                <div>
+                    <strong style="color: #666;">创建时间:</strong> {{ note.created_at.strftime('%Y-%m-%d %H:%M:%S') }}
+                </div>
+                
+                {% if note.due_time %}
+                    <div>
+                        <strong style="color: #666;">预计完成时间:</strong> {{ note.due_time.strftime('%Y-%m-%d %H:%M:%S') }}
+                    </div>
+                {% else %}
+                    <div>
+                        <strong style="color: #666;">预计完成时间:</strong> 未设置
+                    </div>
+                {% endif %}
+                
+                <div>
+                    <strong style="color: #666;">优先级:</strong>
+                    {% if note.priority == 'P0' %}紧急重要
+                    {% elif note.priority == 'P1' %}一般重要
+                    {% elif note.priority == 'P2' %}不太紧急
+                    {% endif %}
+                </div>
+                
+                <div>
+                    <strong style="color: #666;">状态:</strong> {{ '已完成' if note.is_completed else '未完成' }}
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 2rem; text-align: center;">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                返回列表
+            </a>
+            
+            {% if not note.is_completed %}
+                <a href="{{ url_for('toggle_completed', note_id=note.id) }}" class="btn btn-success" style="margin-left: 1rem;">
+                    标记为完成
+                </a>
+            {% else %}
+                <a href="{{ url_for('toggle_completed', note_id=note.id) }}" class="btn btn-secondary" style="margin-left: 1rem;">
+                    标记为未完成
+                </a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

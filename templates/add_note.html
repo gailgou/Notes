@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="card" style="max-width: 800px; margin: 0 auto;">
+        <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">添加新备忘录</h2>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label for="title" class="form-label">标题 *</label>
+                <input type="text" id="title" name="title" class="form-control" required placeholder="请输入备忘录标题">
+            </div>
+            
+            <div class="form-group">
+                <label for="content" class="form-label">详情 *</label>
+                <textarea id="content" name="content" class="form-control" required placeholder="请输入备忘录详情"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="priority" class="form-label">优先级 *</label>
+                <select id="priority" name="priority" class="form-control" required>
+                    <option value="P0">P0 - 紧急重要</option>
+                    <option value="P1" selected>P1 - 一般重要</option>
+                    <option value="P2">P2 - 不太紧急</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="due_time" class="form-label">预计完成时间 (可选)</label>
+                <input type="datetime-local" id="due_time" name="due_time" class="form-control">
+                <small style="color: #666; display: block; margin-top: 0.5rem;">
+                    设置备忘录的预计完成时间，留空表示不设置截止时间
+                </small>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">
+                    保存备忘录
+                </button>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                    取消
+                </a>
+            </div>
+        </form>
+    </div>
+{% endblock %}
