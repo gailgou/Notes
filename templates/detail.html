@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>备忘录详情</h2>
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title">{{ memo.title }}</h5>
+            <h6 class="card-subtitle mb-2 text-muted">
+                优先级: <span class="priority-{{ memo.priority.lower() }}">{{ memo.priority }}</span>
+            </h6>
+            <p class="card-text">
+                <strong>创建时间:</strong> {{ memo.created_at }}<br>
+                <strong>预计完成时间:</strong> {{ memo.due_date }}
+            </p>
+            <p class="card-text">{{ memo.details or '无详情' }}</p>
+            <div class="mt-4">
+                <a href="{{ url_for('edit', memo_id=memo.id) }}" class="btn btn-primary">编辑</a>
+                <a href="{{ url_for('toggle_completed', memo_id=memo.id) }}" class="btn btn-{{ 'warning' if memo.completed else 'success' }}">
+                    {{ '标记未完成' if memo.completed else '标记完成' }}
+                </a>
+                <a href="{{ url_for('delete', memo_id=memo.id) }}" class="btn btn-danger" onclick="return confirm('确定要删除吗？')">删除</a>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">返回列表</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
