@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>编辑备忘录</h2>
+    <form method="POST" class="mt-4">
+        <div class="mb-3">
+            <label for="title" class="form-label">标题</label>
+            <input type="text" class="form-control" id="title" name="title" value="{{ memo.title }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="details" class="form-label">详情</label>
+            <textarea class="form-control" id="details" name="details" rows="3">{{ memo.details or '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label for="due_date" class="form-label">预计完成时间</label>
+            <!-- 将日期时间格式转换为datetime-local所需的格式 (YYYY-MM-DDTHH:MM) -->
+            <input type="datetime-local" class="form-control" id="due_date" name="due_date" 
+                   value="{{ memo.due_date.replace(' ', 'T').split('.')[0] }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="priority" class="form-label">优先级</label>
+            <select class="form-select" id="priority" name="priority" required>
+                <option value="P0" {% if memo.priority == 'P0' %}selected{% endif %}>P0 (最高)</option>
+                <option value="P1" {% if memo.priority == 'P1' %}selected{% endif %}>P1 (中等)</option>
+                <option value="P2" {% if memo.priority == 'P2' %}selected{% endif %}>P2 (最低)</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">保存</button>
+        <a href="{{ url_for('detail', memo_id=memo.id) }}" class="btn btn-secondary">取消</a>
+    </form>
+{% endblock %}

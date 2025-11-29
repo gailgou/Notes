@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="mb-4">
+        <a href="{{ url_for('add_memo') }}" class="btn btn-primary">添加备忘录</a>
+    </div>
+
+    <!-- 未完成备忘录 -->
+    <h2>未完成备忘录</h2>
+    {% if unfinished_memos %}
+        {% for memo in unfinished_memos %}
+            <div class="memo-item">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h5 class="mb-1">
+                            <a href="{{ url_for('detail', memo_id=memo.id) }}">{{ memo.title }}</a>
+                        </h5>
+                        <p class="mb-1 text-muted">预计完成时间: {{ memo.due_date }}</p>
+                        <p class="mb-1">
+                            优先级: <span class="priority-{{ memo.priority.lower() }}">{{ memo.priority }}</span>
+                        </p>
+                    </div>
+                    <div class="d-flex flex-column gap-1">
+                        <a href="{{ url_for('edit', memo_id=memo.id) }}" class="btn btn-sm btn-outline-secondary">编辑</a>
+                        <a href="{{ url_for('toggle_completed', memo_id=memo.id) }}" class="btn btn-sm btn-outline-success">标记完成</a>
+                        <a href="{{ url_for('delete', memo_id=memo.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('确定要删除吗？')">删除</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">没有未完成的备忘录</p>
+    {% endif %}
+
+    <!-- 已完成备忘录 -->
+    <h2 class="mt-5">已完成备忘录</h2>
+    {% if finished_memos %}
+        {% for memo in finished_memos %}
+            <div class="memo-item completed">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h5 class="mb-1">
+                            <a href="{{ url_for('detail', memo_id=memo.id) }}">{{ memo.title }}</a>
+                        </h5>
+                        <p class="mb-1 text-muted">预计完成时间: {{ memo.due_date }}</p>
+                        <p class="mb-1">
+                            优先级: <span class="priority-{{ memo.priority.lower() }}">{{ memo.priority }}</span>
+                        </p>
+                    </div>
+                    <div class="d-flex flex-column gap-1">
+                        <a href="{{ url_for('edit', memo_id=memo.id) }}" class="btn btn-sm btn-outline-secondary">编辑</a>
+                        <a href="{{ url_for('toggle_completed', memo_id=memo.id) }}" class="btn btn-sm btn-outline-warning">标记未完成</a>
+                        <a href="{{ url_for('delete', memo_id=memo.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('确定要删除吗？')">删除</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">没有已完成的备忘录</p>
+    {% endif %}
+{% endblock %}

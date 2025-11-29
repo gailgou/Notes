@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>添加备忘录</h2>
+    <form method="POST" class="mt-4">
+        <div class="mb-3">
+            <label for="title" class="form-label">标题</label>
+            <input type="text" class="form-control" id="title" name="title" required>
+        </div>
+        <div class="mb-3">
+            <label for="details" class="form-label">详情</label>
+            <textarea class="form-control" id="details" name="details" rows="3"></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="due_date" class="form-label">预计完成时间</label>
+            <input type="datetime-local" class="form-control" id="due_date" name="due_date" required>
+        </div>
+        <div class="mb-3">
+            <label for="priority" class="form-label">优先级</label>
+            <select class="form-select" id="priority" name="priority" required>
+                <option value="P0">P0 (最高)</option>
+                <option value="P1">P1 (中等)</option>
+                <option value="P2">P2 (最低)</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">添加</button>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">取消</a>
+    </form>
+{% endblock %}
